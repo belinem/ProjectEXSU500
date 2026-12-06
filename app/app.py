@@ -30,7 +30,7 @@ st.set_page_config(
 # warning about the scope of the project + title
 st.warning(
     "This application is a course prototype for research and "
-    "educational purposes only. It is not appropriate for clinical use."
+    "educational purposes only. It is not a medical device and is not for clinical use."
 )
 
 st.title("Left Atrium 3D MRI Segmentation (3D U-Net)")
