@@ -4,7 +4,9 @@ run from the project folder with:  streamlit run app/app.py
 """
 import json
 import sys
+import tarfile
 import tempfile
+import urllib.request
 from pathlib import Path
 
 import joblib
@@ -112,8 +114,29 @@ def read_upload(file):
         return read_volume(path)
 
 
+DATA_URL = "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task02_Heart.tar"
+
+
+@st.cache_resource(show_spinner="Downloading the example scans (first visit only, about a minute)...")
+def download_examples():
+    """Online, the dataset is not in the repository: the example scans are extracted from the MSD archive."""
+    if (DATA_DIR / "imagesTr" / f"{SPLITS['test'][0]}.nii.gz").exists():
+        return
+    keep = {f"Task02_Heart/{d}/{c}.nii.gz" for c in SPLITS["test"] for d in ("imagesTr", "labelsTr")}
+    try:
+        # the archive is read as a stream: only the test patients and the unlabelled images are written to disk
+        with urllib.request.urlopen(DATA_URL, timeout=60) as response, tarfile.open(fileobj=response, mode="r|") as tar:
+            for member in tar:
+                name = member.name
+                if name in keep or (name.startswith("Task02_Heart/imagesTs/la_") and name.endswith(".nii.gz")):
+                    tar.extract(member, ROOT / "data", filter="data")
+    except Exception:
+        st.warning("The example scans could not be downloaded. You can still upload your own file.")
+
+
 def sample_scans():
     """Held-out test patients (with manual segmentation) and the unlabelled MSD test images, if available."""
+    download_examples()
     scans = {}
     for c in SPLITS["test"]:
         if (DATA_DIR / "imagesTr" / f"{c}.nii.gz").exists():
