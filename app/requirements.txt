@@ -1,0 +1,14 @@
+# packages for the online interface (Streamlit Community Cloud, no GPU: CPU version of torch)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu
+monai==1.6.1
+nibabel==5.4.2
+numpy==2.4.2
+pandas==3.0.0
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+scikit-image==0.26.0
+matplotlib==3.10.8
+streamlit==1.68.0
+plotly==7.2.0
