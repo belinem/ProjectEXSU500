@@ -2,11 +2,11 @@
 data/
 *.tar
 
-# model weights and predictions
-models/
-*.pt
-*.pth
-*.joblib
+# model weights: only the final seed-0 models used by the interface are committed (27 MB in total)
+models/*
+!models/la_prior.json
+!models/rf_seed0.joblib
+!models/unet_seed0.pt
 results/predictions/
 
 # python / jupyter

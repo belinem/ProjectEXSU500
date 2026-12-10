@@ -76,7 +76,8 @@ def train(volumes, n_iters, seed, callback=None, every=250):
 def predict(model, x):
     """LA probability map of a normalised volume (sliding window over the whole volume)."""
     model.eval()
-    with torch.no_grad(), torch.autocast(device.type, dtype=torch.float16):
+    # float16 only on the GPU (on a CPU, e.g. for the online interface, it would be slower)
+    with torch.no_grad(), torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "cuda"):
         inp = torch.from_numpy(x)[None, None].to(device)
         # the volume is cut into overlapping 96^3 patches, predicted one by one, then put back together
         logits = sliding_window_inference(inp, PATCH, sw_batch_size=4, predictor=model, overlap=0.25)
