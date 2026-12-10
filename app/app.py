@@ -8,6 +8,9 @@ import tempfile
 from pathlib import Path
 
 import joblib
+import matplotlib
+
+matplotlib.use("Agg")  # draw images only, no window (the default Tk backend crashes inside streamlit)
 import matplotlib.pyplot as plt
 import nibabel as nib
 import numpy as np
@@ -35,7 +38,7 @@ MODELS = {"unet": "3D U-Net", "random_forest": "Random forest", "otsu": "Otsu ba
 COLORS = {"otsu": "#2a78d6", "random_forest": "#eb6834", "unet": "#1baf7a"}
 TRAIN_SPACING = (1.25, 1.25, 1.37)  # voxel size of all the training volumes (mm)
 
-st.set_page_config(page_title="Left atrium segmentation - EXSU 500", page_icon="🫀", layout="wide")
+st.set_page_config(page_title="Left atrium segmentation - EXSU 500", layout="wide")
 
 # notice required by the course: fixed at the top of the page, so it stays visible when scrolling
 st.markdown("""
@@ -197,7 +200,7 @@ st.sidebar.caption("EXSU 500, McGill University, Fall 2026. Data: Medical Segmen
 
 # main page
 
-st.title("🫀 Left atrium segmentation from 3D cardiac MRI")
+st.title("Left atrium segmentation from 3D cardiac MRI")
 st.write("This tool outlines the **left atrium** in a 3D MRI of the heart and measures its **volume**. "
          "Three models trained in this project can be compared: a simple intensity threshold (Otsu), "
          "a random forest and a 3D U-Net.")
