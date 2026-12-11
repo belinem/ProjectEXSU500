@@ -105,6 +105,12 @@ Code: MIT (see `LICENSE`). The dataset is distributed by its authors under CC-BY
 
 ## Contributions (CRediT)
 
+- *Yassine Ben Ammar* (modelling lead): Methodology, Software, Formal analysis, Validation, review & editing.
+- *Beline Marty*  (interface lead): Software, Visualization, Writing
+- *Sarah Adrien* (data lead): Data curation, Investigation, Software, Writing
+- *Kerman Sekhon* (writing lead): Writing, review & editing, Project administration.
+
+All members contributed to all the parts of the project. 
 
 ## Use of generative AI
 
