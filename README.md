@@ -93,7 +93,7 @@ streamlit run app/app.py
 
 The interface segments an example scan or an uploaded NIfTI file with any of the three models and shows the LA volume,
 a plausible volume range derived from the probability map, the probability map itself, the calibration curve and the
-test-set performance of the model. Public URL: *to be added*.
+test-set performance of the model. Public URL: (https://projectexsu500-qbfzzyzc5u3klypdnlwmve.streamlit.app/)
 
 ## Model card
 
@@ -116,4 +116,4 @@ All members contributed to all the parts of the project.
 
 **Coding assistance.** Claude (Anthropic) was used for coding assistance: writing and debugging parts of the
 notebooks, the shared functions in `src/` and the interface. All code was run, checked and understood by the team;
-all modelling choices, results and their interpretation are the team's responsibility.
+all modelling choices, results and their interpretation are the team's responsibility. **Writing assistance.** Claude (Anthropic) was used for outlining, draft review, language editing and reference checking. All writing was reviewed by the team and is the team's responsibility.
